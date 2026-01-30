@@ -1,0 +1,26 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 2rem;
+}
+
+#lampada {
+  width: 100px;
+  height: 100px;
+  margin: 1rem auto;
+  border-radius: 50%;
+  background-color: gray;
+  box-shadow: 0 0 20px #000;
+  transition: background 0.3s;
+}
+
+.ligada {
+  background-color: yellow;
+  box-shadow: 0 0 30px yellow;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}

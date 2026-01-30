@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel da Lâmpada</title>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <h1>Controle da Lâmpada</h1>
+  <button onclick="enviarComando('ligar')">Ligar</button>
+  <button onclick="enviarComando('desligar')">Desligar</button>
+  <p id="estado">Estado da lâmpada: <strong>Desconhecido</strong></p>
+
+  <script>
+    const socket = io();
+
+    function enviarComando(cmd) {
+      socket.emit('comando', cmd);
+    }
+
+    socket.on('lampada', (estado) => {
+      document.getElementById('estado').innerHTML = `Estado da lâmpada: <strong>${estado}</strong>`;
+    });
+  </script>
+</body>
+</html>
